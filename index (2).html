@@ -1,0 +1,835 @@
+以下をそのまま index.html として保存してください。プロフィール写真は profile.png という名前で、HTMLと同じフォルダに置きます。
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>福田 光｜コスパトラベラー・ポイ活コミュニティ運営</title>
+
+  <meta
+    name="description"
+    content="毎年100万マイル以上を獲得するコスパトラベラー・福田光。ポイ活を通じて、家族との時間や副収入のチャンスが広がるライフスタイルを提案しています。"
+  >
+
+  <meta property="og:title" content="福田 光｜コスパトラベラー">
+  <meta
+    property="og:description"
+    content="ポイ活で、毎月無料旅行が当たり前になる暮らしを。"
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="profile.png">
+
+  <style>
+    :root {
+      --navy: #092d54;
+      --navy-dark: #061d36;
+      --gold: #bd872c;
+      --gold-light: #f4e8cf;
+      --white: #ffffff;
+      --cream: #fffaf1;
+      --text: #1a2433;
+      --muted: #667080;
+      --line: #e9ddc8;
+      --shadow: 0 20px 60px rgba(9, 45, 84, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(
+          circle at top left,
+          rgba(189, 135, 44, 0.13),
+          transparent 28%
+        ),
+        linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #fffaf2 100%
+        );
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Hiragino Kaku Gothic ProN",
+        "Yu Gothic",
+        "Noto Sans JP",
+        sans-serif;
+      line-height: 1.8;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 56px 0;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -180px;
+      right: -160px;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(9, 45, 84, 0.15),
+          rgba(189, 135, 44, 0.15)
+        );
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border: 1px solid #ead3a5;
+      border-radius: 999px;
+      color: #805a19;
+      background: var(--gold-light);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+    }
+
+    .hero h1 {
+      margin: 22px 0 18px;
+      color: var(--navy-dark);
+      font-family:
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        serif;
+      font-size: clamp(42px, 6.2vw, 78px);
+      line-height: 1.28;
+      letter-spacing: 0.02em;
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .hero-copy {
+      margin: 0 0 15px;
+      color: var(--navy);
+      font-size: clamp(19px, 2.3vw, 25px);
+      font-weight: 800;
+    }
+
+    .hero-description {
+      max-width: 690px;
+      margin: 0 0 30px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 14px 24px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: white;
+      background:
+        linear-gradient(
+          135deg,
+          var(--navy),
+          var(--navy-dark)
+        );
+      box-shadow: 0 14px 30px rgba(6, 29, 54, 0.22);
+    }
+
+    .button-secondary {
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.85);
+      border-color: #ccd5df;
+    }
+
+    .profile-card {
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .profile-photo {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      border-radius: 22px;
+      background:
+        linear-gradient(
+          135deg,
+          #f7f1e4,
+          #dfeaf5
+        );
+    }
+
+    .profile-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      filter:
+        brightness(1.08)
+        contrast(1.04)
+        saturate(0.94);
+    }
+
+    .profile-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          180deg,
+          transparent 52%,
+          rgba(6, 29, 54, 0.78) 100%
+        );
+    }
+
+    .profile-name {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 22px;
+      z-index: 2;
+      color: white;
+    }
+
+    .profile-role {
+      margin-bottom: 4px;
+      font-size: 13px;
+      letter-spacing: 0.07em;
+      opacity: 0.92;
+    }
+
+    .profile-name strong {
+      display: block;
+      font-family:
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        serif;
+      font-size: 38px;
+      line-height: 1.3;
+      letter-spacing: 0.12em;
+    }
+
+    section {
+      padding: 86px 0;
+    }
+
+    .section-title {
+      margin-bottom: 36px;
+    }
+
+    .section-title small {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+    }
+
+    .section-title h2 {
+      margin: 8px 0 0;
+      color: var(--navy-dark);
+      font-family:
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        serif;
+      font-size: clamp(31px, 4vw, 49px);
+      line-height: 1.4;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 21px;
+    }
+
+    .card {
+      padding: 29px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      box-shadow: 0 12px 28px rgba(9, 45, 84, 0.07);
+    }
+
+    .card-icon {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      margin-bottom: 18px;
+      border-radius: 15px;
+      color: var(--gold);
+      background: var(--gold-light);
+      font-size: 25px;
+    }
+
+    .card h3 {
+      margin: 0 0 11px;
+      color: var(--navy);
+      font-size: 21px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 46px;
+      align-items: start;
+    }
+
+    .message {
+      position: sticky;
+      top: 24px;
+      padding: 39px;
+      color: white;
+      background:
+        linear-gradient(
+          145deg,
+          var(--navy),
+          var(--navy-dark)
+        );
+      border-radius: 27px;
+      box-shadow: var(--shadow);
+    }
+
+    .message strong {
+      display: block;
+      margin-bottom: 15px;
+      color: #f1cb7b;
+      font-family:
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        serif;
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.55;
+    }
+
+    .story-text p {
+      margin-top: 0;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .tag {
+      padding: 9px 14px;
+      color: var(--navy);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .target-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .target-list li {
+      padding: 18px 20px;
+      color: var(--navy);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      font-weight: 800;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 34px;
+      align-items: center;
+      padding: 42px;
+      background:
+        linear-gradient(
+          135deg,
+          #f7ead1,
+          #ffffff 60%
+        );
+      border: 1px solid #e7cfa1;
+      border-radius: 29px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-box h2 {
+      margin: 0 0 10px;
+      color: var(--navy-dark);
+      font-family:
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        serif;
+      font-size: clamp(31px, 4vw, 47px);
+    }
+
+    .contact-box p {
+      margin: 0 0 23px;
+      color: var(--muted);
+    }
+
+    .instagram-mark {
+      display: grid;
+      place-items: center;
+      width: 155px;
+      height: 155px;
+      color: white;
+      background:
+        linear-gradient(
+          135deg,
+          #6a4bc6,
+          #d93176,
+          #f2a13b
+        );
+      border: 10px solid white;
+      border-radius: 30px;
+      box-shadow: 0 12px 30px rgba(9, 45, 84, 0.16);
+      font-size: 58px;
+      text-decoration: none;
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      color: #7b8491;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.75s ease,
+        transform 0.75s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        min-height: auto;
+        padding-top: 32px;
+      }
+
+      .hero-grid,
+      .story-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        width: min(580px, 100%);
+        margin: 0 auto;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .message {
+        position: static;
+      }
+
+      .contact-box {
+        text-align: center;
+      }
+
+      .instagram-mark {
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 20px, 1120px);
+      }
+
+      .hero-grid {
+        gap: 30px;
+      }
+
+      section {
+        padding: 64px 0;
+      }
+
+      .button-row {
+        align-items: stretch;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .target-list {
+        grid-template-columns: 1fr;
+      }
+
+      .card,
+      .message,
+      .contact-box {
+        padding: 24px;
+      }
+
+      .profile-name strong {
+        font-size: 31px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="container hero-grid">
+
+      <div class="fade-in">
+        <div class="label">GOEN PROFILE</div>
+
+        <h1>
+          ポイ活で、<br>
+          毎月<span class="gold">無料旅行</span>が<br>
+          当たり前になる暮らしを。
+        </h1>
+
+        <p class="hero-copy">
+          お金を減らさず、人生の体験を増やす。
+        </p>
+
+        <p class="hero-description">
+          毎年100万マイル以上を獲得する
+          コスパトラベラー・福田光が、
+          ポイ活を通じて、家族との時間や
+          副収入のチャンスも広がる
+          ライフスタイルをお届けします。
+        </p>
+
+        <div class="button-row">
+          <a
+            class="button button-primary"
+            href="https://www.instagram.com/kyushu_tokuten_air?igsh=MTVjNjEycm1tYXA0bA%3D%3D&utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagramで問い合わせる
+          </a>
+
+          <a
+            class="button button-secondary"
+            href="#activity"
+          >
+            活動内容を見る
+          </a>
+        </div>
+      </div>
+
+      <div class="profile-card fade-in">
+        <div class="profile-photo">
+          <img
+            src="profile.png"
+            alt="福田光のプロフィール写真"
+          >
+
+          <div class="profile-name">
+            <div class="profile-role">
+              コスパトラベラー｜ポイ活コミュニティ運営
+            </div>
+
+            <strong>福田 光</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section id="activity">
+      <div class="container">
+
+        <div class="section-title fade-in">
+          <small>WHAT I DO</small>
+          <h2>
+            ポイ活を、<br>
+            人生を豊かにする仕組みへ。
+          </h2>
+        </div>
+
+        <div class="cards">
+
+          <article class="card fade-in">
+            <div class="card-icon">✈</div>
+            <h3>無料旅行の仕組みづくり</h3>
+            <p>
+              ポイ活やマイルを活用し、
+              飛行機やホテルを賢く楽しむ方法を共有します。
+            </p>
+          </article>
+
+          <article class="card fade-in">
+            <div class="card-icon">🏨</div>
+            <h3>上質な旅を身近に</h3>
+            <p>
+              上質なホテルやビジネスクラスなど、
+              旅のグレードを高める選択肢を提案します。
+            </p>
+          </article>
+
+          <article class="card fade-in">
+            <div class="card-icon">🤝</div>
+            <h3>ご縁と副収入のきっかけ</h3>
+            <p>
+              仲間や専門家とつながり、
+              新しい価値や副収入の機会が生まれる場を育てます。
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container story-grid">
+
+        <aside class="message fade-in">
+          <strong>
+            「お得」は目的ではなく、<br>
+            人生の体験を増やすための手段。
+          </strong>
+
+          <p>
+            家族との時間、上質な旅、新しいご縁。
+            ポイ活を入口に、
+            人生の選択肢が広がる世界を目指しています。
+          </p>
+        </aside>
+
+        <div class="story-text fade-in">
+
+          <div class="section-title">
+            <small>MY STORY</small>
+            <h2>
+              コスパトラベラー<br>
+              福田 光
+            </h2>
+          </div>
+
+          <p>
+            私は「いかにお得に、上質な旅を楽しめるか」を
+            日々追求しています。
+          </p>
+
+          <p>
+            毎年100万マイル以上を、
+            お金をほとんどかけずに獲得し、
+            マイルだけでなくポイ活全般を取り入れた
+            コスパ生活を実践しています。
+          </p>
+
+          <p>
+            私が運営するコミュニティは、
+            単にポイントの貯め方を学ぶ場所ではありません。
+          </p>
+
+          <p>
+            家族との思い出を増やし、
+            経済的なゆとりをつくり、
+            新しい人とのご縁や副収入のきっかけへ
+            つなげる場所です。
+          </p>
+
+          <div class="tags">
+            <span class="tag">毎年100万マイル以上</span>
+            <span class="tag">ポイ活コミュニティ運営</span>
+            <span class="tag">上質なコスパ旅行</span>
+            <span class="tag">ご縁づくり</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+
+        <div class="section-title fade-in">
+          <small>FOR YOU</small>
+          <h2>こんな方とつながりたい</h2>
+        </div>
+
+        <ul class="target-list">
+          <li class="fade-in">
+            旅行をもっとお得に楽しみたい方
+          </li>
+
+          <li class="fade-in">
+            家族との思い出を増やしたい方
+          </li>
+
+          <li class="fade-in">
+            ポイ活やマイルを始めたい方
+          </li>
+
+          <li class="fade-in">
+            副収入のきっかけを探している方
+          </li>
+
+          <li class="fade-in">
+            人とのご縁を広げたい方
+          </li>
+
+          <li class="fade-in">
+            上質な体験を賢く楽しみたい方
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+
+        <div class="contact-box fade-in">
+
+          <div>
+            <h2>まずはInstagramから</h2>
+
+            <p>
+              ポイ活、マイル、無料旅行、
+              コミュニティについてのご相談は、
+              InstagramのDMからご連絡ください。
+            </p>
+
+            <a
+              class="button button-primary"
+              href="https://www.instagram.com/kyushu_tokuten_air?igsh=MTVjNjEycm1tYXA0bA%3D%3D&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagramを開く
+            </a>
+          </div>
+
+          <a
+            class="instagram-mark"
+            href="https://www.instagram.com/kyushu_tokuten_air?igsh=MTVjNjEycm1tYXA0bA%3D%3D&utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="福田光のInstagramを開く"
+          >
+            ◎
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © GOEN / Hikaru Fukuda
+    </div>
+  </footer>
+
+  <script>
+    const targets = document.querySelectorAll(".fade-in");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+    targets.forEach((target) => {
+      observer.observe(target);
+    });
+  </script>
+
+</body>
+</html>
+
